@@ -1,0 +1,253 @@
+---
+import PosterInterlude from "../components/PosterInterlude.astro";
+import ContactSection from "../components/ContactSection.astro";
+import CustomCursor from "../components/CustomCursor.astro";
+import GrainOverlay from "../components/GrainOverlay.astro";
+import HeroIdentityStage from "../components/HeroIdentityStage.astro";
+import MotionBoot from "../components/MotionBoot.astro";
+import PlaylistSection from "../components/PlaylistSection.astro";
+import ProjectsSection from "../components/ProjectsSection.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { getSkillCount, profile } from "../data/profile";
+import { buildSeoMetadata } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const metadata = buildSeoMetadata("/");
+const skillCount = getSkillCount(profile);
+const navItems = [
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "My Wife", href: "#wife" },
+  { label: "Playlist", href: "#playlist" },
+  { label: "Contact", href: "#contact" },
+];
+
+const spotlightStack = [...new Set(profile.skillGroups.flatMap((group) => group.items))];
+const tickerItems = [...spotlightStack, ...spotlightStack];
+const wifeFrames = ["01", "02", "03", "04", "05"];
+---
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  canonical={metadata.canonical}
+  ogImage={metadata.ogImage}
+>
+  <CustomCursor />
+  <GrainOverlay />
+
+  <header class="site-header">
+    <a class="site-brand" href="#top" data-magnetic>
+      <span class="site-brand__mark">ln</span>
+      <span>{profile.name}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="site-nav">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} data-magnetic>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <div class="hero-shell">
+        <div class="hero-title-container">
+          <h1 class="hero-title" data-split-text data-text-reveal data-velocity-type>
+            <span class="reveal-line hero-line--a">WEL</span>
+            <span class="reveal-line hero-line--b">COME</span>
+            <span class="reveal-line hero-line--c">!!!</span>
+          </h1>
+        </div>
+
+        <div class="hero-panel-wrapper" data-parallax>
+          <HeroIdentityStage
+            name={profile.name}
+            title={profile.title}
+            intro={profile.intro}
+            categoryCount={profile.skillGroups.length}
+            skillCount={skillCount}
+            githubHandle="@Aureels"
+            githubUrl="https://github.com/Aureels"
+            githubRepos={8}
+          />
+        </div>
+      </div>
+
+      <div class="skill-ticker" aria-label="Teknologi Utama" data-ticker>
+        <div class="skill-ticker__track">
+          {tickerItems.map((item) => (
+            <span class="skill-ticker__item">
+              <span class="skill-ticker__dot"></span>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills" data-manga-stage>
+      <SectionHeading
+        eyebrow=""
+        title="MY STACK"
+        description=""
+      />
+
+      <div class="skills-grid">
+        {profile.skillGroups.map((group, index) => (
+          <article
+            class="skill-panel hud-cut"
+            data-skew
+            data-manga-panel={index}
+          >
+            <div class="skill-panel__header">
+              <p class="chip-label">{group.items.length} tools</p>
+              <span class="skill-panel__index">0{index + 1}</span>
+            </div>
+            <h3>{group.title}</h3>
+            <ul class="skill-pills">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <SectionHeading
+        eyebrow=""
+        title="ABOUT ME"
+        description={profile.philosophy}
+      />
+
+      <div class="about-grid">
+        <article class="prose-card hud-cut" data-clip-reveal>
+          <p class="about-split-text" data-about-text>
+            Tinggal di kebumen, jawa tengah. lebih suka baca manga romcom sih dari pada ngoding
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <PosterInterlude />
+
+    <section class="content-section" id="projects">
+      <SectionHeading
+        eyebrow=""
+        title="PROJECTS"
+        description=""
+      />
+
+      <ProjectsSection projects={profile.projects} />
+    </section>
+
+    <section class="content-section wife-section" id="wife">
+      <div class="wife-gallery" data-wife-gallery>
+        <div class="wife-decorations" aria-hidden="true">
+          <div class="wife-particles" id="wife-particles"></div>
+
+          <div class="wife-plane" id="wife-plane">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 28 L56 12 L24 40 Z" fill="#ffffff" stroke="var(--color-neon)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M56 12 L24 40 L36 56 Z" fill="#ffe0ee" stroke="var(--color-neon)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M24 40 L24 56 L32 48 Z" fill="var(--color-neon)" stroke="var(--color-neon)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="wife-stage-shell">
+          <!-- Functional Stage Header (Replaces useless giant background text) -->
+          <div class="wife-stage-info">
+            <div class="wife-stage-title-wrap">
+              <span class="wife-stage-tag">AEMEATH</span>
+              <h2 class="wife-stage-title">
+                <span class="wife-title-solid">MY</span>
+                <span class="wife-title-neon">WIFE</span>
+              </h2>
+            </div>
+
+            <div class="wife-stage-counter" aria-hidden="true">
+              <div class="wife-counter-numbers">
+                <span class="wife-counter-current" data-wife-current>01</span>
+                <span class="wife-counter-sep">/</span>
+                <span class="wife-counter-total">05</span>
+              </div>
+              <div class="wife-progress-segments">
+                {wifeFrames.map((_, idx) => (
+                  <span
+                    class={`wife-segment ${idx === 0 ? "is-active" : ""}`}
+                    data-wife-segment={idx}
+                  ></span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Card Deck (100% bounded inside viewport, zero horizontal overflow) -->
+          <div class="wife-deck" data-wife-track>
+            {wifeFrames.map((num, idx) => (
+              <article
+                class="wife-item"
+                data-frame={num}
+                style={`z-index: ${wifeFrames.length - idx};`}
+              >
+                <picture style="display: contents;">
+                  <source media="(max-width: 860px)" srcset={`/wife/${num}-m.webp`} type="image/webp" />
+                  <img
+                    class="wife-image"
+                    src={`/wife/${num}.webp`}
+                    width="600"
+                    height="800"
+                    alt={`Wife portrait ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="playlist">
+      <SectionHeading
+        eyebrow=""
+        title="TRACKLIST FAVORITE"
+        description=""
+      />
+
+      <div data-clip-reveal>
+        <PlaylistSection playlist={profile.playlist} />
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <ContactSection availability={profile.availability} contacts={profile.contacts} />
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>{profile.name} · {profile.title} · {profile.location}</p>
+  </footer>
+
+  <!-- Chibi Mascot Peek -->
+  <img
+    src="/mascot.webp"
+    width="112"
+    height="112"
+    alt=""
+    class="mascot-peek"
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+  />
+
+  <MotionBoot />
+</BaseLayout>
